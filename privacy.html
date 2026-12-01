@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Политика конфиденциальности — Договор24 Sign</h1>
-  <p class="muted">Последнее обновление: 23 ноября 2026 г.</p>
+  <p class="muted">Последнее обновление: 2 декабря 2026 г.</p>
 
   <div class="en">
     <b>Summary for reviewers (EN).</b> «Договор24 Sign» is a browser extension that performs
@@ -24,7 +24,10 @@
     keys, the master password, settings, delegation tokens and the local signature log are stored
     <b>locally</b> in the browser, <b>encrypted</b> (AES-GCM + PBKDF2); a key used for a one-time
     signature (“Sign with another key (one-time)”) is not stored at all — its file and password are
-    used only for that signature. Biometric unlock uses
+    used only for that signature. A key added without the “Save key in the extension” checkbox is
+    not stored either: on a website it is used for that one signature only, and in the “Sign a
+    file” window it is kept in browser session memory until the browser is closed or the extension
+    is locked, and is never written to disk. Biometric unlock uses
     WebAuthn (Windows Hello / Touch ID): biometric data is handled entirely by the operating
     system and is <b>never accessible to the extension</b> — only a credential identifier and its
     public key are stored locally. The developer does <b>not collect, sell or share user data</b>;
@@ -33,7 +36,7 @@
     website only after the user allows it, once per site, or through auto sign-in and agent tokens
     the user set up; the list of these sites (and of sites that received a signature, which carries
     the same certificate) is kept only on the device, shown in Settings, and
-    access can be revoked there. Apart from the optional Dogovor24 features described below (Google Docs → Dogovor24 and new-document notifications),
+    access can be revoked there. Apart from the optional Dogovor24 features described below (Google Docs → Dogovor24, Gmail attachments → Dogovor24 and new-document notifications),
     outbound requests go only to the Kazakhstan National Certification Authority:
     the timestamp authority <code>tsp.pki.gov.kz</code> during signing (hash of the signature
     only) and, when signing documents for ESEDO (the government e-document exchange) or embedding
@@ -50,7 +53,12 @@
     document, list the user's folders, add the user's own signature. The token is never stored by
     the extension or sent anywhere else. The Google document the user chose to send is exported to
     PDF from <code>docs.google.com</code> with the user's existing Google session (no OAuth, no
-    access to other files) and uploaded only to Dogovor24. Optional new-document notifications (off by default; the user turns them on in Settings, and Chrome then asks for the optional notifications permission): while the user is signed in to new.dogovor24.kz, the extension checks once a minute, with the same session, the counter and the list of the user’s own incoming Dogovor24 documents awaiting signature, approval or review, and shows a system notification about new ones. Only the title, sender, action and deadline are used and kept locally; documents are not downloaded.
+    access to other files) and uploaded only to Dogovor24. <b>Gmail attachments → Dogovor24</b>
+    (same conditions; only when the user clicks “Dogovor24” under an attachment of an open email
+    or ticks files in the extension’s corner panel): the extension downloads only the attachments
+    the user chose, from <code>mail.google.com</code> with the user's existing Google session (no
+    OAuth, no Gmail API, no access to other emails; the email text is not read), and uploads them
+    only to Dogovor24. Optional new-document notifications (off by default; the user turns them on in Settings, and Chrome then asks for the optional notifications permission): while the user is signed in to new.dogovor24.kz, the extension checks once a minute, with the same session, the counter and the list of the user’s own incoming Dogovor24 documents awaiting signature, approval or review, and shows a system notification about new ones. Only the title, sender, action and deadline are used and kept locally; documents are not downloaded.
     <b>Optional Google Drive</b> (off by default; the user clicks “Connect Google Drive” in Settings, and Chrome then asks for the optional <code>identity</code> permission): the user signs in with Google in Google’s own window (<code>chrome.identity.launchWebAuthFlow</code>, scope <code>drive.file</code> — access only to files the extension itself creates); the PDFs the user signs are uploaded to a folder in the user’s own Drive and shared only as the user chooses (anyone with the link, or a specific person whom Google emails). If the user ticks “Convert to PDF” for a Word, Excel, PowerPoint or similar document, the extension uploads it to the user’s Drive for conversion, downloads the resulting PDF and immediately deletes the temporary copy; images are converted on the device. The Google account email is shown in Settings and written into the PDF signature so that the other party can return the signed file. The access token is kept only in browser session memory; “Disconnect” revokes it. The extension’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
     Error log: errors and NCALayer requests from sites (date and time, error text, site address, the shape of the request without documents, keys or passwords) are kept only on the device for 30 days; the developer receives them only if the user copies the report and sends it themselves.
     No analytics, no tracking, no remote code.
@@ -89,12 +97,13 @@
       доступа; адреса, которые вы сами вводите, чтобы отправить файл следующему подписанту, и
       адрес отправителя из подписи, когда вы возвращаете ему файл; токен доступа Google —
       только в памяти браузера.</li>
-    <li><b>Если вы пользуетесь Договор24</b> (функция «Google Docs → Договор24»): токен вашей
-      сессии Договор24 (cookie <code>access_token</code>) и номер пространства
-      (<code>workspace_id</code>) — расширение читает их в браузере в момент действия и
-      <b>не сохраняет</b>; email из токена показывается в Настройках; выбранная папка для
-      загрузки и список папок хранятся локально; документ Google, который вы отправляете,
-      обрабатывается только в момент отправки, в виде PDF.</li>
+    <li><b>Если вы пользуетесь Договор24</b> (функции «Google Docs → Договор24» и «Вложения
+      из Gmail → Договор24»): токен вашей сессии Договор24 (cookie <code>access_token</code>) и
+      номер пространства (<code>workspace_id</code>) — расширение читает их в браузере в момент
+      действия и <b>не сохраняет</b>; email из токена показывается в Настройках; выбранная папка
+      для загрузки и список папок хранятся локально; документ Google или вложение письма Gmail,
+      которое вы отправляете, обрабатывается только в момент отправки (документ Google — в виде
+      PDF).</li>
     <li><b>Если вы включили уведомления о новых документах</b>: название, отправитель, вид
       действия (подписать, согласовать, ознакомиться) и срок документов из ваших «Моих
       входящих» Договор24. Они хранятся локально и показываются в уведомлении и в окне
@@ -122,6 +131,9 @@
   устройства. Токен доступа Google (если вы подключили Google Диск) хранится только в памяти
   браузера и стирается при его закрытии. Ключ, которым вы подписываете разово («Подписать другим
   ключом (разово)»), <b>не сохраняется</b>: файл ключа и пароль используются только для этой подписи.
+  Ключ, добавленный без галочки «Сохранить ключ в расширении», тоже <b>не сохраняется</b>: на сайте
+  он используется только для этой подписи, а в окне «Подписать файл» хранится в памяти браузера до
+  его закрытия или блокировки расширения и на диск не записывается.
   Мы (разработчик) <b>не получаем доступ</b> к этим данным и <b>никуда их не передаём</b>.</p>
 
   <h2>4. Передача данных третьим лицам</h2>
@@ -164,6 +176,12 @@
       «Подписать и отправить» в открытом документе Google: расширение получает у Google PDF
       <b>именно этого документа</b>, используя ваш вход в Google в этом браузере (без OAuth и
       без доступа к другим файлам). Google отдаёт файл через свой адрес
+      <code>googleusercontent.com</code>.</li>
+    <li><code>mail.google.com</code> — только когда вы нажали «Договор24» под вложением в
+      открытом письме Gmail (или отметили файлы в кружке «Договор24» в углу) и выбрали
+      «Отправить в Договор24» или «Подписать и отправить»: расширение скачивает <b>именно эти
+      вложения</b>, используя ваш вход в Google в этом браузере (без OAuth и без доступа к другим
+      письмам; текст письма оно не читает). Gmail отдаёт файл через свой адрес
       <code>googleusercontent.com</code>.</li>
     <li><code>new.dogovor24.kz</code> — только если вы вошли в Договор24 в этом браузере, и
       по вашему нажатию: загрузка выбранного документа в ваше пространство, список
@@ -210,10 +228,15 @@
       NCALayer, когда подписывать должно не расширение (см. раздел 4). Отдельный небольшой
       скрипт работает только на страницах документов Google и только при активной сессии
       Договор24 показывает плашку с кнопками отправки; содержимое документа он не читает —
-      PDF по вашему нажатию получает фоновая часть расширения у Google.</li>
-    <li>доступ к <code>new.dogovor24.kz</code>, <code>docs.google.com</code> и
-      <code>*.googleusercontent.com</code> — отправка выбранных вами документов в Договор24 и
-      получение PDF открытого документа Google (см. раздел 4).</li>
+      PDF по вашему нажатию получает фоновая часть расширения у Google. Ещё один небольшой
+      скрипт работает только в Gmail и только при активной сессии Договор24 показывает кнопку
+      «Договор24» под вложениями-документами открытого письма; он видит только имена и адреса
+      этих вложений, текст писем не читает, а сам файл по вашему нажатию скачивает фоновая часть
+      расширения.</li>
+    <li>доступ к <code>new.dogovor24.kz</code>, <code>docs.google.com</code>,
+      <code>mail.google.com</code> и <code>*.googleusercontent.com</code> — отправка выбранных
+      вами документов в Договор24, получение PDF открытого документа Google и выбранных вами
+      вложений из Gmail (см. раздел 4).</li>
     <li>доступ к <code>tsp.pki.gov.kz</code> — получение метки времени при подписании;
       обращения к <code>ocsp.pki.gov.kz</code> при подписи для ЕСЭДО и внутри PDF и к Google
       Диску покрываются доступом к сайтам, отдельного разрешения не требуют.</li>
@@ -223,8 +246,8 @@
   <p>Вы можете в любой момент:</p>
   <ul>
     <li>удалить отдельные ключи и токены доступа в интерфейсе расширения;</li>
-    <li>выключить кнопки в Google Docs и уведомления о новых документах (Настройки →
-      «Договор24 и Google Docs») или выйти из Договор24 на сайте — тогда расширение перестаёт
+    <li>выключить кнопки в Google Docs и Gmail и уведомления о новых документах (Настройки →
+      «Договор24, Google Docs и Gmail») или выйти из Договор24 на сайте — тогда расширение перестаёт
       обращаться к Договор24; при выключении уведомлений сохранённый список входящих
       стирается;</li>
     <li>отключить Google Диск (Настройки → «Google Диск» → «Отключить»): токен отзывается у
