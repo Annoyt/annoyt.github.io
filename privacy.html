@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Политика конфиденциальности — Договор24 Sign</h1>
-  <p class="muted">Последнее обновление: 2 декабря 2026 г.</p>
+  <p class="muted">Последнее обновление: 3 декабря 2026 г.</p>
 
   <div class="en">
     <b>Summary for reviewers (EN).</b> «Договор24 Sign» is a browser extension that performs
@@ -36,7 +36,7 @@
     website only after the user allows it, once per site, or through auto sign-in and agent tokens
     the user set up; the list of these sites (and of sites that received a signature, which carries
     the same certificate) is kept only on the device, shown in Settings, and
-    access can be revoked there. Apart from the optional Dogovor24 features described below (Google Docs → Dogovor24, Gmail attachments → Dogovor24 and new-document notifications),
+    access can be revoked there. Apart from the optional Dogovor24 features described below (Google Docs → Dogovor24, Gmail attachments → Dogovor24, attachments dragged in from web mail and new-document notifications),
     outbound requests go only to the Kazakhstan National Certification Authority:
     the timestamp authority <code>tsp.pki.gov.kz</code> during signing (hash of the signature
     only) and, when signing documents for ESEDO (the government e-document exchange) or embedding
@@ -58,7 +58,12 @@
     or ticks files in the extension’s corner panel): the extension downloads only the attachments
     the user chose, from <code>mail.google.com</code> with the user's existing Google session (no
     OAuth, no Gmail API, no access to other emails; the email text is not read), and uploads them
-    only to Dogovor24. Optional new-document notifications (off by default; the user turns them on in Settings, and Chrome then asks for the optional notifications permission): while the user is signed in to new.dogovor24.kz, the extension checks once a minute, with the same session, the counter and the list of the user’s own incoming Dogovor24 documents awaiting signature, approval or review, and shows a system notification about new ones. Only the title, sender, action and deadline are used and kept locally; documents are not downloaded.
+    only to Dogovor24. <b>Attachments dragged in from web mail</b> (same conditions; only when the
+    user drags an attachment from an email open in the browser into the extension’s side panel):
+    the drag carries a link rather than the file, so the extension downloads that one file from
+    that link with the user’s existing session on the mail site (no access to other emails or
+    pages; addresses in the user’s local network are refused) and opens it in “Sign a file”; from
+    there it goes only where the user sends it. Optional new-document notifications (off by default; the user turns them on in Settings, and Chrome then asks for the optional notifications permission): while the user is signed in to new.dogovor24.kz, the extension checks once a minute, with the same session, the counter and the list of the user’s own incoming Dogovor24 documents awaiting signature, approval or review, and shows a system notification about new ones. Only the title, sender, action and deadline are used and kept locally; documents are not downloaded.
     <b>Optional Google Drive</b> (off by default; the user clicks “Connect Google Drive” in Settings, and Chrome then asks for the optional <code>identity</code> permission): the user signs in with Google in Google’s own window (<code>chrome.identity.launchWebAuthFlow</code>, scope <code>drive.file</code> — access only to files the extension itself creates); the PDFs the user signs are uploaded to a folder in the user’s own Drive and shared only as the user chooses (anyone with the link, or a specific person whom Google emails). If the user ticks “Convert to PDF” for a Word, Excel, PowerPoint or similar document, the extension uploads it to the user’s Drive for conversion, downloads the resulting PDF and immediately deletes the temporary copy; images are converted on the device. The Google account email is shown in Settings and written into the PDF signature so that the other party can return the signed file. The access token is kept only in browser session memory; “Disconnect” revokes it. The extension’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
     Error log: errors and NCALayer requests from sites (date and time, error text, site address, the shape of the request without documents, keys or passwords) are kept only on the device for 30 days; the developer receives them only if the user copies the report and sends it themselves.
     No analytics, no tracking, no remote code.
@@ -90,7 +95,8 @@
       Диск и оставили отмеченным «Сохранить копию на Google Диск». Если у документа (Word,
       Excel, PowerPoint и т. п.) вы отметили «Конвертировать в PDF», он загружается на ваш
       Google Диск для конвертации (см. раздел 4); изображения конвертируются на вашем
-      устройстве.</li>
+      устройстве. Вложение, которое вы перетащили в боковую панель из почты в браузере,
+      расширение сначала скачивает с сайта почты (см. раздел 4).</li>
     <li><b>Если вы подключили Google Диск</b>: адрес вашего аккаунта Google (показывается в
       Настройках и вписывается в подпись PDF, сохранённого на Диск, — по нему вторая сторона
       может вернуть вам подписанный файл), название и номер папки на Диске, выбранные настройки
@@ -183,6 +189,12 @@
       вложения</b>, используя ваш вход в Google в этом браузере (без OAuth и без доступа к другим
       письмам; текст письма оно не читает). Gmail отдаёт файл через свой адрес
       <code>googleusercontent.com</code>.</li>
+    <li>сайт почты, из которой вы перетащили вложение в боковую панель расширения, — только в
+      этот момент: почта кладёт в перетаскивание не сам файл, а ссылку на него, и расширение
+      скачивает <b>именно этот файл</b> по этой ссылке, используя ваш вход на этом сайте в
+      браузере. Страницы и другие письма оно не читает, адреса вашей локальной сети (роутер,
+      принтер) не скачивает. Файл открывается в окне «Подписать файл» и дальше уходит только
+      туда, куда вы его отправите.</li>
     <li><code>new.dogovor24.kz</code> — только если вы вошли в Договор24 в этом браузере, и
       по вашему нажатию: загрузка выбранного документа в ваше пространство, список
       ваших папок и ваша собственная подпись документа. Запросы идут от вашего имени с
@@ -232,7 +244,8 @@
       скрипт работает только в Gmail и только при активной сессии Договор24 показывает кнопку
       «Договор24» под вложениями-документами открытого письма; он видит только имена и адреса
       этих вложений, текст писем не читает, а сам файл по вашему нажатию скачивает фоновая часть
-      расширения.</li>
+      расширения. Тот же доступ к сайтам нужен, чтобы по вашему перетаскиванию скачать вложение
+      из почты в браузере (см. раздел 4).</li>
     <li>доступ к <code>new.dogovor24.kz</code>, <code>docs.google.com</code>,
       <code>mail.google.com</code> и <code>*.googleusercontent.com</code> — отправка выбранных
       вами документов в Договор24, получение PDF открытого документа Google и выбранных вами
